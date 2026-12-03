@@ -1,0 +1,142 @@
+.withdraw-panel {
+  display: grid;
+  gap: 14px;
+  text-align: left;
+}
+
+.withdraw-panel label {
+  display: grid;
+  gap: 6px;
+  color: #d9d4c4;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.withdraw-panel input {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(238, 190, 65, 0.28);
+  border-radius: 8px;
+  background: rgba(4, 9, 18, 0.7);
+  color: #f6f2e8;
+  font-size: 15px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.withdraw-panel input::placeholder { color: #6f7885; }
+
+.withdraw-panel input:focus {
+  outline: none;
+  border-color: #eec441;
+  box-shadow: 0 0 0 3px rgba(238, 196, 65, 0.16);
+}
+
+.withdraw-panel-amount {
+  margin: 0;
+  color: #b9b29c;
+  font-size: 14px;
+}
+
+.withdraw-panel-amount b { color: #eec441; }
+
+.withdraw-panel-hint {
+  margin: 0;
+  color: #9aa3ae;
+  font-size: 12px;
+}
+
+.withdraw-panel-error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(255, 100, 109, 0.12);
+  color: #ff8a92;
+  font-size: 13px;
+}
+
+.withdraw-panel-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  border: 1px solid #ffdf7c;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #ffe48a, #e9ae3e);
+  color: #0d0d0c;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+.withdraw-panel-submit:hover:not(:disabled) { filter: brightness(1.06); }
+
+.withdraw-panel-submit:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.withdraw-panel-breakdown {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid rgba(238, 190, 65, 0.22);
+  border-radius: 10px;
+  background: rgba(4, 9, 18, 0.5);
+}
+
+.withdraw-panel-breakdown > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #b9b29c;
+  font-size: 14px;
+}
+
+.withdraw-panel-breakdown b { color: #f6f2e8; font-weight: 600; }
+
+.withdraw-panel-net {
+  padding-top: 8px;
+  border-top: 1px solid rgba(238, 190, 65, 0.18);
+}
+
+.withdraw-panel-net span { color: #f6f2e8; font-weight: 700; }
+
+.withdraw-panel-net b { color: #eec441; font-size: 16px; }
+
+.withdraw-panel-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 0;
+  color: #b9b29c;
+  font-size: 14px;
+}
+
+.withdraw-spin { animation: withdraw-spin 1s linear infinite; }
+
+@keyframes withdraw-spin { to { transform: rotate(360deg); } }
+
+.withdraw-panel-instructions {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: rgba(238, 196, 65, 0.08);
+  border: 1px solid rgba(238, 190, 65, 0.18);
+  color: #d9d4c4;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.withdraw-panel-instructions svg { flex-shrink: 0; margin-top: 1px; color: #eec441; }
+
+.withdraw-panel-method-tabs { display: flex; gap: 8px; }
+.withdraw-panel-method-tab { flex: 1; display: flex; align-items: center; justify-content: center; padding: 10px 12px; border: 1px solid rgba(238, 190, 65, 0.28); border-radius: 8px; background: rgba(4, 9, 18, 0.5); color: #b9b29c; font-size: 13px; font-weight: 600; cursor: pointer; transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease; }
+.withdraw-panel-method-tab:hover { border-color: rgba(238, 190, 65, 0.5); color: #f6f2e8; }
+.withdraw-panel-method-tab.active { border-color: #eec441; background: rgba(238, 196, 65, 0.12); color: #ffe48a; }

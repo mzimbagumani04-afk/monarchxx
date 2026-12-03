@@ -1,0 +1,84 @@
+.solo-entry-stage {
+  --solo-gold: #f4ca69;
+  --solo-gold-bright: #ffe7a5;
+  --solo-ink: #050b11;
+  min-height: 100svh;
+  overflow-x: clip;
+  color: #fff8e9;
+  background:
+    linear-gradient(180deg, rgba(3, 8, 14, .3), rgba(3, 8, 14, .88)),
+    radial-gradient(circle at 50% 15%, rgba(245, 190, 76, .2), transparent 28%),
+    url('https://images.pexels.com/photos/10932512/pexels-photo-10932512.jpeg?auto=compress&cs=tinysrgb&h=650&w=940') center / cover fixed;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  position: relative;
+}
+
+.solo-entry-stage::before,
+.solo-entry-stage::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.solo-entry-stage::before {
+  opacity: .55;
+  background-image: radial-gradient(circle, rgba(255, 218, 125, .85) 0 1px, transparent 1.5px), radial-gradient(circle, rgba(255, 255, 255, .45) 0 1px, transparent 1.5px);
+  background-position: 8% 12%, 78% 34%;
+  background-size: 170px 220px, 230px 310px;
+  animation: solo-drift 18s linear infinite;
+}
+
+.solo-entry-stage::after { background: linear-gradient(90deg, rgba(1, 5, 9, .5), transparent 20%, transparent 80%, rgba(1, 5, 9, .5)); }
+
+.solo-entry-header,
+.solo-entry-content { position: relative; z-index: 1; width: min(100% - 32px, 680px); margin-inline: auto; }
+
+.solo-entry-header { position: sticky; z-index: 20; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 22px 0 8px; color: var(--solo-gold); background: rgba(5,11,17,.96); backdrop-filter: blur(12px); }
+.solo-entry-header button { border: 0; padding: 8px; color: inherit; background: transparent; cursor: pointer; }
+.solo-entry-header > svg { opacity: .85; }
+.solo-entry-logo { display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: .2em; }
+.solo-entry-logo svg { filter: drop-shadow(0 0 10px rgba(244, 202, 105, .65)); }
+
+.solo-entry-content { padding: 22px 0 34px; text-align: center; }
+.solo-entry-hero { display: grid; justify-items: center; gap: 8px; }
+.solo-entry-hero > svg { width: clamp(92px, 22vw, 142px); height: auto; color: var(--solo-gold-bright); filter: drop-shadow(0 0 22px rgba(244, 202, 105, .48)); }
+.solo-entry-hero strong { color: var(--solo-gold-bright); font-size: clamp(14px, 2.4vw, 20px); letter-spacing: .24em; }
+.solo-entry-hero h1 { margin: 16px 0 0; color: var(--solo-gold-bright); font-size: clamp(24px, 5vw, 42px); line-height: 1.12; letter-spacing: -.03em; text-shadow: 0 2px 18px rgba(0,0,0,.7); }
+.solo-entry-hero span { color: rgba(255, 238, 190, .78); font-size: 11px; font-weight: 700; letter-spacing: .38em; }
+.solo-entry-tournament { margin: 22px 0 20px; color: #fff; font-size: clamp(18px, 3.4vw, 26px); font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+
+.solo-entry-form { display: grid; gap: 18px; }
+.solo-entry-card,
+.solo-entry-field { min-height: 102px; box-sizing: border-box; border: 1px solid rgba(244, 202, 105, .72); border-radius: 16px; background: linear-gradient(115deg, rgba(8, 15, 22, .92), rgba(11, 17, 23, .72)); box-shadow: 0 12px 32px rgba(0,0,0,.28), inset 0 0 24px rgba(244, 202, 105, .035); }
+.solo-entry-card { display: flex; align-items: center; gap: 24px; padding: 20px 28px; text-align: left; }
+.solo-entry-card > svg { flex: 0 0 auto; color: var(--solo-gold-bright); }
+.solo-entry-card div { display: grid; gap: 6px; }
+.solo-entry-card span, .solo-entry-field b { color: #ffe7ac; font-size: 14px; font-weight: 800; letter-spacing: .08em; }
+.solo-entry-card small { color: rgba(255, 231, 172, .7); font-size: 10px; }
+.solo-entry-card strong { color: #fff0bc; font-size: clamp(34px, 8vw, 58px); line-height: .95; }
+
+.solo-entry-field { display: flex; align-items: center; gap: 24px; padding: 18px 28px; text-align: left; }
+.solo-entry-field > svg { flex: 0 0 auto; color: var(--solo-gold-bright); }
+.solo-entry-field span { display: grid; min-width: 0; flex: 1; gap: 8px; }
+.solo-entry-field input { width: 100%; min-width: 0; padding: 0; border: 0; outline: 0; color: #fff1c5; background: transparent; font: 800 clamp(28px, 6vw, 48px)/1 Inter, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.solo-entry-field input::placeholder { color: rgba(255, 241, 197, .34); }
+.solo-entry-balance, .solo-entry-message { margin: -6px 4px 0; font-size: 13px; line-height: 1.45; }
+.solo-entry-balance.ok { color: #b9f3c4; }
+.solo-entry-balance.low, .solo-entry-message.error { color: #ffb2a9; }
+.solo-entry-message.success { color: #b9f3c4; }
+.solo-entry-submit { display: flex; align-items: center; justify-content: center; gap: 16px; min-height: 92px; margin-top: 4px; border: 1px solid #ffe6a3; border-radius: 17px; color: #080b0e; background: linear-gradient(180deg, #ffedba, #e7ad3e); box-shadow: 0 12px 28px rgba(221, 163, 53, .28), inset 0 2px 0 rgba(255,255,255,.52); cursor: pointer; font-size: clamp(30px, 6vw, 46px); font-weight: 900; letter-spacing: .05em; transition: transform .2s ease, filter .2s ease; }
+.solo-entry-submit:hover:not(:disabled) { transform: translateY(-3px); filter: brightness(1.08); }
+.solo-entry-submit:disabled { cursor: wait; opacity: .7; }
+.solo-entry-footer { margin: 26px 0 0; color: rgba(255, 229, 169, .82); font-size: clamp(10px, 2.2vw, 14px); font-weight: 700; letter-spacing: .05em; }
+.solo-entry-footer b { color: var(--solo-gold-bright); padding: 0 5px; }
+
+@keyframes solo-drift { to { background-position: 18% 20%, 70% 26%; } }
+
+.solo-entry-bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 10; display: flex; justify-content: space-around; align-items: center; height: 64px; padding: 0 8px; background: linear-gradient(180deg, rgba(5,11,17,.92), rgba(5,11,17,.98)); border-top: 1px solid rgba(244,202,105,.25); backdrop-filter: blur(8px); }
+.solo-entry-bottom-nav button { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; background: transparent; color: rgba(255,238,190,.6); font-size: 10px; font-weight: 700; letter-spacing: .03em; cursor: pointer; padding: 4px 8px; transition: color .2s ease; }
+.solo-entry-bottom-nav button.active { color: var(--solo-gold-bright); }
+.solo-entry-bottom-nav button:hover { color: var(--solo-gold); }
+.solo-entry-bottom-nav span { font-size: 10px; }
+
+@media (max-width: 520px) { .solo-entry-stage { background-attachment: scroll; } .solo-entry-header { padding-top: 14px; } .solo-entry-content { padding-top: 10px; padding-bottom: 72px; } .solo-entry-card, .solo-entry-field { min-height: 88px; padding: 16px 18px; gap: 16px; border-radius: 13px; } .solo-entry-card span, .solo-entry-field b { font-size: 11px; } .solo-entry-card strong { font-size: 38px; } .solo-entry-field input { font-size: 27px; } .solo-entry-submit { min-height: 76px; } .solo-entry-footer { line-height: 1.8; } }

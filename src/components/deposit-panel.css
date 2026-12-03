@@ -1,0 +1,202 @@
+.deposit-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: #f4f6fa;
+  text-align: left;
+}
+
+.deposit-method-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.deposit-method-tab {
+  min-height: 40px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #b7c0cf;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.deposit-method-tab:hover { color: #f4f6fa; }
+.deposit-method-tab.active { background: #1f7a5c; color: #ffffff; }
+
+.deposit-loading,
+.deposit-unavailable {
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #b7c0cf;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.deposit-account-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: rgba(10, 16, 26, 0.7);
+}
+
+.deposit-account-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #6ee7b7;
+}
+
+.deposit-account-head strong { color: #f4f6fa; font-size: 15px; }
+
+.deposit-account-details {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.deposit-account-details div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.deposit-account-details dt {
+  color: #9aa6b8;
+  font-size: 13px;
+}
+
+.deposit-account-details dd {
+  margin: 0;
+  font-weight: 600;
+  font-size: 14px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.deposit-copy-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.deposit-copy-row button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #f4f6fa;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.deposit-copy-row button:hover { background: rgba(255, 255, 255, 0.2); }
+
+.deposit-instructions {
+  margin: 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(110, 231, 183, 0.1);
+  color: #d1fae5;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.deposit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #b7c0cf;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.deposit-field input {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  background: rgba(10, 16, 26, 0.8);
+  color: #f4f6fa;
+  font-size: 15px;
+}
+
+.deposit-field input:focus {
+  outline: none;
+  border-color: #6ee7b7;
+}
+
+.deposit-submit {
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: #1f7a5c;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.deposit-submit:hover:not(:disabled) { background: #24906d; transform: translateY(-1px); }
+.deposit-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.deposit-requests h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: #b7c0cf;
+}
+
+.deposit-requests ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.deposit-request {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 13px;
+}
+
+.deposit-request-amount { font-weight: 700; }
+.deposit-request-method { color: #b7c0cf; }
+
+.deposit-request-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  justify-self: end;
+  text-transform: capitalize;
+  font-weight: 600;
+}
+
+.deposit-request-status.pending { color: #fcd34d; }
+.deposit-request-status.approved { color: #6ee7b7; }
+.deposit-request-status.rejected { color: #fca5a5; }
+
+.wallet-modal.wallet-deposit-modal {
+  max-height: 90vh;
+  overflow-y: auto;
+}

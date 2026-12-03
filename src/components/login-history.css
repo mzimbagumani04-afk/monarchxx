@@ -1,0 +1,60 @@
+.login-history-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(238, 190, 65, 0.22);
+  border-radius: 12px;
+  background: rgba(8, 14, 24, 0.7);
+  color: #f1ecdf;
+}
+
+.login-history-card header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #eec441;
+}
+
+.login-history-card h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f6f2e8;
+}
+
+.login-history-card ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.login-history-card li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 14px;
+}
+
+.login-history-when {
+  color: #f6f2e8;
+  font-weight: 600;
+}
+
+.admin-login-history {
+  max-width: 720px;
+  padding: 0 24px 24px;
+}
+
+.login-history-detail,
+.login-history-note {
+  margin: 0;
+  color: #b4bcc8;
+  font-size: 13px;
+  line-height: 1.5;
+}

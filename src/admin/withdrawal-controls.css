@@ -1,0 +1,87 @@
+.withdrawal-controls-form {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+}
+
+.withdrawal-controls fieldset {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  margin: 0;
+  padding: 14px;
+  border: 1px solid rgba(238, 190, 65, 0.22);
+  border-radius: 10px;
+}
+
+.withdrawal-controls legend {
+  padding: 0 6px;
+  color: #eec441;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.withdrawal-controls label {
+  display: grid;
+  gap: 6px;
+  color: #d9d4c4;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.withdrawal-controls input {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(238, 190, 65, 0.28);
+  border-radius: 8px;
+  background: rgba(4, 9, 18, 0.7);
+  color: #f6f2e8;
+  font-size: 15px;
+}
+
+.withdrawal-controls input:focus {
+  outline: none;
+  border-color: #eec441;
+  box-shadow: 0 0 0 3px rgba(238, 196, 65, 0.16);
+}
+
+.withdrawal-controls-hint {
+  margin: 0;
+  color: #9aa3ae;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.withdrawal-controls-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  border: 1px solid #ffdf7c;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #ffe48a, #e9ae3e);
+  color: #0d0d0c;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.withdrawal-controls-save:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.withdrawal-controls-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 0;
+  color: #b9b29c;
+  font-size: 14px;
+}
+
+.withdrawal-controls-spin { animation: withdrawal-controls-spin 1s linear infinite; }
+
+@keyframes withdrawal-controls-spin { to { transform: rotate(360deg); } }

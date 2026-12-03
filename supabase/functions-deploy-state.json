@@ -1,0 +1,29 @@
+{
+  "projectId": "72283645",
+  "functions": {
+    "convert-group-contribution": {
+      "hasChanged": false,
+      "hash": "4aad94f9b6da1a8648a4a41cfc8fd34001b6417e518bd8aa18d71effc930766c"
+    },
+    "create-sub-admin": {
+      "hasChanged": false,
+      "hash": "c5867e31ed7ab36d7df101ac5fc167c310b3776c583fc02c286c167de40dbb29"
+    },
+    "delete-sub-admin": {
+      "hasChanged": false,
+      "hash": "cbb363fedc23cc1401eaaf945f7898db682cdcc56c6914a72ea7b4d9f8173c49"
+    },
+    "provision-admin": {
+      "hasChanged": false,
+      "hash": "edb6b4865a6167a19e1ba04912353a6366c29ed3021e3088f4f47465a4586751"
+    },
+    "refresh-usd-zar-rate": {
+      "hasChanged": false,
+      "hash": "8c27e2ba9c2fbaa950969a4a6e9ad648e28dabf7ca7e0097d03762708677251f"
+    },
+    "delete-player-account": {
+      "hasChanged": false,
+      "hash": "f750e1bc8ab719436d36fb8a90da2adeb0717943dcd759ba4981dd44b1c206f8"
+    }
+  }
+}

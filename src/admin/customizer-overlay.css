@@ -1,0 +1,75 @@
+.hud-iframe-wrap {
+  position: relative;
+}
+
+.hud-preview-overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hud-overlay-handle {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px dashed rgba(240, 201, 93, 0.55);
+  border-radius: 6px;
+  background: rgba(240, 201, 93, 0.04);
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.hud-overlay-handle:hover {
+  border-color: #f0c95d;
+  background: rgba(240, 201, 93, 0.12);
+}
+
+.hud-overlay-handle.selected {
+  border: 2px solid #f0c95d;
+  background: rgba(240, 201, 93, 0.14);
+}
+
+.hud-overlay-handle:active {
+  cursor: grabbing;
+}
+
+.hud-overlay-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100% - 4px);
+  padding: 2px 6px;
+  overflow: hidden;
+  border-radius: 0 0 5px 0;
+  background: #f0c95d;
+  color: #14110b;
+  font: 700 9px Inter, sans-serif;
+  letter-spacing: 0.06em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.hud-overlay-readout {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  display: grid;
+  gap: 2px;
+  padding: 6px 10px;
+  border: 1px solid rgba(240, 201, 93, 0.35);
+  border-radius: 6px;
+  background: rgba(5, 10, 15, 0.92);
+  color: #f3ead2;
+  font: 500 10px Inter, sans-serif;
+  pointer-events: none;
+}
+
+.hud-overlay-readout b {
+  color: #f0c95d;
+}

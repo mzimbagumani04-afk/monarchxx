@@ -1,0 +1,25 @@
+project_id = "monarch-gaming"
+
+[functions.provision-admin]
+verify_jwt = false
+entrypoint = "./functions/provision-admin/index.ts"
+
+[functions.convert-group-contribution]
+verify_jwt = true
+entrypoint = "./functions/convert-group-contribution/index.ts"
+
+[functions.refresh-usd-zar-rate]
+verify_jwt = true
+entrypoint = "./functions/refresh-usd-zar-rate/index.ts"
+
+[functions.create-sub-admin]
+verify_jwt = true
+entrypoint = "./functions/create-sub-admin/index.ts"
+
+[functions.delete-sub-admin]
+verify_jwt = true
+entrypoint = "./functions/delete-sub-admin/index.ts"
+
+[functions.delete-player-account]
+verify_jwt = true
+entrypoint = "./functions/delete-player-account/index.ts"

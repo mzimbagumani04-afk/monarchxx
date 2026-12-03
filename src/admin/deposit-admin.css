@@ -1,0 +1,271 @@
+.dep-admin-section {
+  margin-bottom: 20px;
+  padding-bottom: 4px;
+}
+
+.dep-admin-empty {
+  padding: 24px;
+  color: #8a93a0;
+  font-size: 13px;
+}
+
+.dep-admin-list,
+.dep-admin-account-grid {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+}
+
+.dep-admin-account-grid {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.dep-admin-card,
+.dep-admin-account {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(222, 174, 61, 0.28);
+  border-radius: 8px;
+  background: rgba(9, 16, 27, 0.78);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.dep-admin-card:hover,
+.dep-admin-account:hover {
+  border-color: rgba(222, 174, 61, 0.55);
+}
+
+.dep-admin-account.inactive {
+  opacity: 0.6;
+}
+
+.dep-admin-card-head,
+.dep-admin-account-head,
+.dep-admin-account-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dep-admin-card-head b,
+.dep-admin-account-head b {
+  display: block;
+  color: #f4f6fa;
+}
+
+.dep-admin-card-head small {
+  display: block;
+  color: #8a93a0;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.dep-admin-amount {
+  color: #8aefb3;
+  font-size: 18px;
+}
+
+.dep-admin-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #8a93a0;
+  font-size: 12px;
+}
+
+.dep-admin-account-head svg { color: #deae3d; }
+
+.dep-admin-currency {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(222, 174, 61, 0.16);
+  color: #deae3d;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dep-admin-account dl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.dep-admin-account dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.dep-admin-account dt { color: #8a93a0; }
+.dep-admin-account dd { margin: 0; color: #f4f6fa; font-weight: 600; overflow-wrap: anywhere; text-align: right; }
+
+.dep-admin-status {
+  text-transform: capitalize;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dep-admin-status.approved { color: #8aefb3; }
+.dep-admin-status.rejected { color: #f0a0a0; }
+
+.dep-admin-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dep-admin-actions button,
+.dep-admin-add,
+.dep-admin-secondary,
+.dep-admin-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.dep-admin-approve {
+  border: 1px solid #3cbf78;
+  background: rgba(41, 151, 91, 0.26);
+  color: #8aefb3;
+}
+
+.dep-admin-approve:hover:not(:disabled) { background: rgba(41, 151, 91, 0.4); }
+
+.dep-admin-reject {
+  border: 1px solid #6b7585;
+  background: rgba(60, 66, 78, 0.26);
+  color: #c9d1d9;
+}
+
+.dep-admin-reject:hover:not(:disabled) { background: rgba(60, 66, 78, 0.45); }
+
+.dep-admin-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: transparent;
+  color: #c9d1d9;
+}
+
+.dep-admin-add {
+  border: 1px solid #deae3d;
+  background: rgba(222, 174, 61, 0.14);
+  color: #f3d78a;
+}
+
+.dep-admin-add:hover { background: rgba(222, 174, 61, 0.26); }
+
+.dep-admin-actions button:disabled,
+.dep-admin-approve:disabled,
+.dep-admin-reject:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dep-admin-confirm {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.dep-admin-confirm label,
+.dep-admin-modal label {
+  display: grid;
+  gap: 6px;
+  color: #c9d1d9;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dep-admin-confirm input,
+.dep-admin-modal input:not([type='checkbox']),
+.dep-admin-modal select {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  background: rgba(7, 13, 23, 0.9);
+  color: #f4f6fa;
+  font-size: 14px;
+}
+
+.dep-admin-modal select:disabled { opacity: 0.6; }
+
+.dep-admin-recent {
+  padding: 12px 16px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dep-admin-recent h4 {
+  margin: 0 0 8px;
+  color: #8a93a0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.dep-admin-recent-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: #c9d1d9;
+  font-size: 13px;
+}
+
+.dep-admin-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(3, 7, 14, 0.72);
+}
+
+.dep-admin-modal {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  width: min(100%, 460px);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px;
+  border: 1px solid rgba(222, 174, 61, 0.4);
+  border-radius: 10px;
+  background: #0b1320;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.dep-admin-modal h3 { margin: 0; color: #f4f6fa; font-size: 18px; }
+
+.dep-admin-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  min-height: 32px;
+  width: 32px;
+  padding: 0;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: #c9d1d9;
+}
+
+.dep-admin-toggle {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}

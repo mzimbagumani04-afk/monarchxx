@@ -1,0 +1,54 @@
+.push-prompt-overlay { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 20px; background: rgba(5,9,16,.78); backdrop-filter: blur(6px); animation: pushFadeIn .25s ease; }
+
+@keyframes pushFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pushSlideUp { from { opacity: 0; transform: translateY(20px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+.push-prompt-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 380px; width: 100%; padding: 32px 24px 24px; border: 1px solid rgba(244,211,123,.4); border-radius: 18px; background: linear-gradient(160deg, #11182b 0%, #0a0e18 100%); box-shadow: 0 12px 40px rgba(0,0,0,.5), 0 0 24px rgba(244,211,123,.08); text-align: center; animation: pushSlideUp .3s ease; }
+
+.push-prompt-close { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.08); color: rgba(255,255,255,.6); cursor: pointer; transition: background .15s; }
+.push-prompt-close:hover { background: rgba(255,255,255,.16); color: #fff; }
+
+.push-prompt-icon { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: radial-gradient(circle, rgba(244,211,123,.25), transparent 70%); color: #f4d37b; animation: pushBellPulse 2s ease-in-out infinite; }
+
+@keyframes pushBellPulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.08); opacity: .8; } }
+
+.push-prompt-card h2 { margin: 0; font-size: 22px; font-weight: 700; color: #f5f1e9; letter-spacing: .5px; }
+.push-prompt-card p { margin: 0; font-size: 13px; line-height: 1.55; color: rgba(255,255,255,.65); }
+
+.push-prompt-buttons { display: flex; gap: 12px; width: 100%; margin-top: 6px; }
+.push-prompt-deny { flex: 1; min-height: 44px; padding: 0 14px; border: 1px solid rgba(255,255,255,.15); border-radius: 11px; background: transparent; color: rgba(255,255,255,.7); font-size: 13px; font-weight: 600; cursor: pointer; transition: background .15s, border-color .15s; }
+.push-prompt-deny:hover { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.25); }
+.push-prompt-deny:disabled { opacity: .5; cursor: default; }
+
+.push-prompt-allow { flex: 1.3; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 11px; background: linear-gradient(135deg, #f4d37b, #e0b85f); color: #1a1408; font-size: 13px; font-weight: 700; cursor: pointer; transition: transform .12s, box-shadow .15s; }
+.push-prompt-allow:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(244,211,123,.3); }
+.push-prompt-allow:active { transform: translateY(0); }
+.push-prompt-allow:disabled { opacity: .6; cursor: default; transform: none; box-shadow: none; }
+
+@media (max-width: 400px) {
+  .push-prompt-card { padding: 28px 18px 20px; }
+  .push-prompt-card h2 { font-size: 19px; }
+  .push-prompt-card p { font-size: 12px; }
+}
+
+/* Push settings toggle row */
+.push-settings-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid rgba(177,188,198,.3); border-radius: 12px; background: rgba(11,20,29,.6); }
+.push-settings-row .notification-toggle-copy { flex: 1; min-width: 160px; }
+.push-settings-row .notification-toggle-copy strong { display: block; font-size: 14px; font-weight: 700; color: #f5f1e9; }
+.push-settings-row .notification-toggle-copy small { display: block; margin-top: 2px; font-size: 11px; line-height: 1.4; color: rgba(255,255,255,.5); }
+
+.push-settings-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 64px; min-height: 36px; padding: 0 16px; border: 0; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; transition: transform .12s, box-shadow .15s; }
+.push-settings-btn.on { background: linear-gradient(135deg, #f4d37b, #e0b85f); color: #1a1408; }
+.push-settings-btn.on:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(244,211,123,.25); }
+.push-settings-btn.off { background: rgba(255,255,255,.08); color: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.12); }
+.push-settings-btn.off:hover { background: rgba(255,255,255,.12); }
+.push-settings-btn:disabled { opacity: .5; cursor: default; transform: none; }
+
+.push-settings-unsupported, .push-settings-denied { display: inline-flex; align-items: center; gap: 5px; padding: 0 12px; min-height: 36px; border-radius: 9px; font-size: 12px; font-weight: 600; }
+.push-settings-unsupported { background: rgba(255,255,255,.06); color: rgba(255,255,255,.4); }
+.push-settings-denied { background: rgba(232,128,110,.12); color: #e8806e; }
+
+.push-settings-notice { flex-basis: 100%; margin: 4px 0 0; font-size: 11px; line-height: 1.4; color: #8af07e; }
+
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }

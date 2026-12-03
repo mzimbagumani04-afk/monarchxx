@@ -1,0 +1,278 @@
+/* Button Controls admin page */
+.admin-button-controls {
+  width: 100%;
+  max-width: 980px;
+  padding: 24px clamp(16px, 3vw, 32px) 40px;
+  margin: 0 auto;
+  color: #f7e0db;
+  box-sizing: border-box;
+}
+
+.admin-button-controls-header {
+  margin-bottom: 28px;
+}
+
+.admin-button-controls-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.admin-button-controls-title h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.admin-button-controls-sub {
+  font-size: 13px;
+  color: #9aa4b1;
+  line-height: 1.5;
+  margin: 0 0 16px 0;
+}
+
+.admin-button-controls-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid #2a1e1b;
+  border-radius: 10px;
+  padding: 0 14px;
+  height: 42px;
+}
+
+.admin-button-controls-search input {
+  background: none;
+  border: none;
+  outline: none;
+  color: #f7e0db;
+  font-size: 14px;
+  flex: 1;
+  font-family: inherit;
+}
+
+.admin-button-controls-search input::placeholder {
+  color: #6b5a55;
+}
+
+.admin-button-controls-loading,
+.admin-button-controls-empty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 40px 20px;
+  color: #9aa4b1;
+  font-size: 14px;
+  justify-content: center;
+}
+
+.admin-button-controls-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.admin-button-controls-group {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid #2a1e1b;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.admin-button-controls-page-title {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #f1c75b;
+  padding: 14px 18px;
+  margin: 0;
+  border-bottom: 1px solid #2a1e1b;
+  background: rgba(241, 199, 91, 0.05);
+}
+
+.admin-button-controls-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-button-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-bottom: 1px solid rgba(42, 30, 27, 0.5);
+  transition: background 0.15s;
+}
+
+.admin-button-controls-row:last-child {
+  border-bottom: none;
+}
+
+.admin-button-controls-row:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.admin-button-controls-row.disabled {
+  opacity: 0.7;
+}
+
+.admin-button-controls-row-info {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.admin-button-controls-row-label {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-button-controls-row-key {
+  overflow: hidden;
+  font-size: 11px;
+  color: #6b5a55;
+  font-family: monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-button-controls-row-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-button-controls-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.admin-button-controls-status.on {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.1);
+}
+
+.admin-button-controls-status.off {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.1);
+}
+
+.admin-button-controls-toggle {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+  min-width: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.admin-button-controls-toggle.on {
+  background: rgba(248, 113, 113, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(248, 113, 113, 0.3);
+}
+
+.admin-button-controls-toggle.on:hover:not(:disabled) {
+  background: rgba(248, 113, 113, 0.25);
+}
+
+.admin-button-controls-toggle.off {
+  background: rgba(74, 222, 128, 0.15);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+.admin-button-controls-toggle.off:hover:not(:disabled) {
+  background: rgba(74, 222, 128, 0.25);
+}
+
+.admin-button-controls-toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* "Coming soon" toast for disabled buttons */
+.btn-coming-soon-toast {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(20, 9, 10, 0.95);
+  border: 1px solid #8a652d;
+  color: #f1c75b;
+  padding: 12px 28px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  z-index: 99999;
+  animation: btn-coming-soon-in 0.2s ease-out;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+@keyframes btn-coming-soon-in {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* Flash animation when a disabled button is tapped */
+@keyframes btn-coming-soon-flash {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+.btn-coming-soon-flash {
+  animation: btn-coming-soon-flash 0.6s ease;
+}
+
+@media (max-width: 640px) {
+  .admin-button-controls {
+    padding: 16px;
+  }
+
+  .admin-button-controls-row {
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .admin-button-controls-row-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .admin-button-controls-status {
+    margin-right: auto;
+  }
+
+  .admin-button-controls-row-label,
+  .admin-button-controls-row-key {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

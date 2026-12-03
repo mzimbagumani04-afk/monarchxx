@@ -1,0 +1,81 @@
+.auth-forgot-link {
+  display: block;
+  margin: 4px 0 12px auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #eec441;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.auth-forgot-link:hover {
+  color: #ffe48a;
+  text-decoration: underline;
+}
+
+.auth-games-section {
+  margin-bottom: 4px;
+}
+
+.auth-games-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #eec441;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+
+.auth-games-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.auth-games-loading {
+  color: #888;
+  font-size: 12px;
+}
+
+.auth-game-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(238, 196, 65, 0.25);
+  background: rgba(0, 0, 0, 0.25);
+  color: #c5c5c5;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.auth-game-chip:hover {
+  border-color: rgba(238, 196, 65, 0.5);
+  color: #fff;
+}
+
+.auth-game-chip.selected {
+  background: rgba(238, 196, 65, 0.15);
+  border-color: #eec441;
+  color: #ffe48a;
+}
+
+.auth-game-chip .lucide {
+  opacity: 0;
+  width: 0;
+  transition: all 0.15s ease;
+}
+
+.auth-game-chip.selected .lucide {
+  opacity: 1;
+  width: 14px;
+}

@@ -1,0 +1,107 @@
+/* Full-bleed tournament cards — image fills the card, text overlaid on a gradient */
+.tournament-grid { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 0; }
+
+.tournament-card { position: relative; display: block; min-height: 140px; overflow: hidden; border: 1px solid rgba(177,188,198,.45); border-radius: 13px; background: transparent; box-shadow: 0 4px 12px rgba(0,0,0,.28); transition: border-color .2s, box-shadow .2s, transform .15s; }
+.tournament-card:active { transform: scale(.99); }
+.tournament-card.featured-card { border-color: rgba(244,211,123,.9); box-shadow: 0 4px 12px rgba(0,0,0,.28), 0 0 18px rgba(244,211,123,.15); }
+.tournament-card.coming-soon-card { border-color: rgba(170,181,193,.43); }
+
+.tournament-card .card-bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.tournament-card .card-bg-overlay { position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(7,11,21,.25) 0%, rgba(7,11,21,.5) 45%, rgba(5,9,16,.85) 100%); pointer-events: none; }
+
+.tournament-card .card-image-wrap { position: absolute; inset: 0; overflow: hidden; background: #171c2b; }
+.tournament-card .card-image { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center top; filter: saturate(.9) contrast(1.04); }
+.tournament-card .image-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,11,21,.15) 0%, rgba(7,11,21,.45) 45%, rgba(5,9,16,.82) 100%); }
+.tournament-card .live-pill { position: absolute; top: 8px; left: 8px; display: flex; align-items: center; gap: 4px; padding: 3px 7px; border-radius: 11px; background: #d94250; color: #fff4f1; font-size: 9px; font-weight: 700; z-index: 2; }
+.tournament-card .live-pill span { width: 6px; height: 6px; border-radius: 50%; background: #ff9c9b; }
+.tournament-card .video-play { width: 28px; height: 28px; z-index: 2; }
+.tournament-card .video-badge { top: 6px; right: 6px; padding: 3px 5px; font-size: 7px; z-index: 2; }
+.tournament-card .video-badge b { font-size: 6px; }
+
+.tournament-card .card-content { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 0; min-height: 140px; padding: 12px 14px; text-align: left; }
+.tournament-card .card-content h3 { margin: 0 0 3px; overflow: hidden; font-size: clamp(13px, 1.6vw, 16px); font-weight: 700; text-overflow: ellipsis; white-space: nowrap; text-align: left; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
+.tournament-card .tournament-start { justify-content: flex-start; margin: 0 0 2px; color: #d8a6e0; font-size: 9px; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+.tournament-card .card-countdown-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 5px; }
+.tournament-card .registration-close-timer { display: inline-flex; align-items: center; gap: 5px; min-width: 0; color: #f0d078; font-family: Inter, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .3px; white-space: nowrap; font-variant-numeric: tabular-nums; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+.tournament-card .registration-close-timer svg { flex: none; color: #e8b84a; }
+.tournament-card .registration-close-timer.closed { color: #f0a08e; }
+.tournament-card .registration-close-timer.closed svg { color: #f0a08e; }
+
+.tournament-card .card-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 0 4px; }
+.tournament-card .card-fee,
+.tournament-card .card-registered { display: inline-flex; align-items: center; gap: 5px; min-width: 0; padding: 0; border: 0; border-radius: 0; background: transparent; font-size: 9px; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+.tournament-card .card-fee { margin-left: auto; color: #ffe89a; }
+.tournament-card .card-fee-label { color: #d4be9a; font-size: 8px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; }
+.tournament-card .card-fee-amount { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px; min-width: 0; }
+.tournament-card .card-fee-amount strong { color: #ffe89a; font-size: 10px; font-weight: 700; line-height: 1.05; white-space: nowrap; }
+.tournament-card .card-fee-amount small { color: #8af07e; font-size: 8px; font-weight: 700; line-height: 1.05; white-space: nowrap; }
+.tournament-card .card-fee svg { display: none; }
+.tournament-card .card-registered { color: #f0f4f8; }
+.tournament-card .card-registered svg { color: #f5f5f5; }
+
+.tournament-card .card-prize-breakdown { display: grid; grid-template-columns: repeat(3, auto); gap: 6px 10px; width: auto; max-width: 100%; margin: 2px 0 6px auto; padding: 0; border: 0; background: transparent; }
+.tournament-card .card-prize-line { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; min-width: 0; }
+.tournament-card .card-prize-line > b { color: #f7d98a; font-size: 8px; font-weight: 800; line-height: 1.2; white-space: nowrap; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+.tournament-card .card-prize-line > span { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px; max-width: 100%; min-width: 0; }
+.tournament-card .card-prize-line strong { color: #ffe080; font-size: 11px; font-weight: 800; line-height: 1.05; white-space: nowrap; text-shadow: 0 1px 5px rgba(0,0,0,.7); }
+.tournament-card .card-prize-line small { color: #8af07e; font-size: 8px; font-weight: 700; line-height: 1.05; white-space: nowrap; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+
+.tournament-card .tournament-status { display: inline-flex; align-items: center; gap: 6px; flex: none; align-self: flex-start; min-height: 28px; margin: 0; padding: 0 12px; border: 1px solid rgba(121,223,111,.45); border-radius: 14px; background: rgba(7,11,21,.55); color: #79df6f; font-size: 10px; font-weight: 700; text-align: center; white-space: nowrap; cursor: pointer; backdrop-filter: blur(4px); transition: background .2s; }
+.tournament-card .tournament-status:hover { background: rgba(7,11,21,.7); }
+.tournament-card .tournament-status:disabled { opacity: 1; cursor: default; }
+.tournament-card .tournament-status.joined { color: #6fe6de; border-color: rgba(111,230,222,.45); }
+.tournament-card .status-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: #6fe461; box-shadow: 0 0 8px rgba(111,228,97,.45); }
+
+.tournament-card.coming-soon-card .tournament-status { color: #bdc4ce; border-color: rgba(189,196,206,.4); }
+.tournament-card.coming-soon-card .status-dot { background: #cdd4dc; box-shadow: none; }
+.tournament-card.full .tournament-status { color: #e8806e; border-color: rgba(232,128,110,.45); }
+.tournament-card.full .status-dot { background: #e8806e; box-shadow: 0 0 8px rgba(232,128,110,.45); }
+
+.countdown-timer.card { display: inline-flex; align-items: center; gap: 4px; color: #f0d078; font-family: Inter, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .3px; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+.countdown-timer.card svg { color: #e8b84a; }
+.countdown-timer.starting.card { color: #8af07e; }
+.countdown-timer.starting.card svg { color: #8af07e; }
+.countdown-timer.live.card { color: #8af07e; }
+.countdown-timer.live.card svg { color: #8af07e; animation: pulse-live 1.4s ease-in-out infinite; }
+
+@keyframes pulse-live { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+
+/* Coming soon art fills card */
+.coming-soon-art { display: grid; place-items: center; height: 100%; padding: 10px; background: radial-gradient(circle at 50% 45%, rgba(130,54,192,.35), transparent 55%), #090a13; color: #f0c95d; text-align: center; }
+.coming-soon-art strong { font-family: 'Barlow Condensed',sans-serif; font-size: 18px; line-height: .9; }
+.coming-soon-art span { margin-top: 6px; color: #fff; font-family: Inter,sans-serif; font-size: 9px; }
+.coming-soon-art b { margin-top: 2px; color: #fff; font-family: Inter,sans-serif; font-size: 12px; }
+
+/* Tournament search bar */
+.tournament-search-bar { position: relative; display: flex; align-items: center; gap: 10px; min-height: 46px; margin: 0 0 14px; padding: 0 14px; border: 1px solid rgba(177,188,198,.45); border-radius: 13px; background: rgba(11,20,29,.9); color: rgba(255,255,255,.5); transition: border-color .2s, box-shadow .2s; }
+.tournament-search-bar:focus-within { border-color: rgba(244,211,123,.7); box-shadow: 0 0 12px rgba(244,211,123,.12); }
+.tournament-search-bar > svg { flex: none; color: rgba(255,255,255,.45); }
+.tournament-search-bar input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #f5f1e9; font: inherit; font-size: 14px; }
+.tournament-search-bar input::placeholder { color: rgba(255,255,255,.4); }
+.tournament-search-bar input::-webkit-search-cancel-button { display: none; }
+.tournament-search-clear { flex: none; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.08); color: rgba(255,255,255,.6); font-size: 16px; line-height: 1; cursor: pointer; }
+.tournament-search-clear:hover { background: rgba(255,255,255,.16); color: #fff; }
+.tournament-search-empty { flex: none; color: rgba(255,255,255,.4); font-size: 12px; white-space: nowrap; }
+
+.home-player-search-results { position: relative; z-index: 10; display: grid; gap: 2px; margin: -6px 0 14px; padding: 6px; border: 1px solid rgba(177,188,198,.35); border-radius: 10px; background: rgba(11,20,29,.96); box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+.home-player-search-hint { padding: 10px 12px; color: rgba(255,255,255,.45); font-size: 12px; }
+.home-player-search-row { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 0; border-radius: 7px; background: transparent; color: #f5f1e9; text-align: left; cursor: pointer; transition: background .15s; }
+.home-player-search-row:hover { background: rgba(244,211,123,.1); }
+.home-player-search-row svg { flex: none; color: rgba(244,211,123,.7); }
+.home-player-search-name { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.home-player-search-tier { flex: none; color: #8af07e; font-size: 9px; font-weight: 700; letter-spacing: .3px; }
+
+@media (max-width: 420px) {
+  .tournament-card { min-height: 128px; }
+  .tournament-card .card-content { min-height: 128px; padding: 10px 12px; }
+  .tournament-card .card-content h3 { font-size: 13px; }
+  .tournament-card .card-meta-row { gap: 4px 8px; }
+  .tournament-card .card-prize-breakdown { gap: 4px 6px; }
+  .tournament-card .card-prize-line > b { font-size: 7px; }
+  .tournament-card .card-prize-line strong { font-size: 10px; }
+  .tournament-card .tournament-status { padding: 0 10px; font-size: 9px; }
+}
+
+@media (max-width: 340px) {
+  .tournament-card .card-prize-line strong { font-size: 9px; }
+}

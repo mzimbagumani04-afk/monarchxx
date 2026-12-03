@@ -1,0 +1,72 @@
+.processing-windows-notice {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid rgba(238, 190, 65, 0.28);
+  border-radius: 10px;
+  background: rgba(7, 13, 23, 0.85);
+  color: #f6f2e8;
+  text-align: left;
+}
+
+.processing-windows-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.processing-windows-intro,
+.processing-windows-note {
+  margin: 0;
+  color: #b9b29c;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.processing-windows-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.processing-windows-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid rgba(238, 190, 65, 0.16);
+  border-radius: 8px;
+  color: #d9d4c4;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.processing-windows-list li.current {
+  border-color: #eec441;
+  color: #f6f2e8;
+  background: rgba(238, 196, 65, 0.1);
+}
+
+.processing-windows-list b {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #7ee2a8;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.processing-windows-status {
+  margin: 0;
+  color: #eec441;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.processing-windows-status.open { color: #7ee2a8; }
